@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 250 245 238;
+  --card: 255 252 247;
+  --ink: 58 46 42;
+  --mute: 140 124 116;
+  --line: 235 224 212;
+  --rose: 214 130 138;
+  --rose-soft: 250 228 228;
+  --sage: 126 160 124;
+  --sage-soft: 227 238 224;
+  --shadow: 90 60 50;
+}
+
+.dark {
+  --bg: 27 24 22;
+  --card: 38 33 30;
+  --ink: 241 233 224;
+  --mute: 170 155 145;
+  --line: 58 51 46;
+  --rose: 226 150 158;
+  --rose-soft: 70 45 48;
+  --sage: 150 185 148;
+  --sage-soft: 40 54 40;
+  --shadow: 0 0 0;
+}
+
+html {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-bg font-sans text-ink antialiased;
+}
+
+::selection {
+  background: rgb(var(--rose) / 0.3);
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl2 border border-line bg-card shadow-soft;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition active:scale-95 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-rose text-white hover:brightness-95;
+  }
+  .btn-soft {
+    @apply btn bg-rose-soft text-ink hover:brightness-95;
+  }
+  .btn-ghost {
+    @apply btn border border-line text-ink hover:bg-line/40;
+  }
+  .btn-danger {
+    @apply btn border border-red-300/60 text-red-600 hover:bg-red-500/10 dark:text-red-300;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-line bg-bg/60 px-4 py-3 text-base outline-none transition placeholder:text-mute/70 focus:border-rose focus:ring-2 focus:ring-rose/20;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-line px-3 py-1 text-sm transition hover:bg-line/40;
+  }
+  .chip-on {
+    @apply border-rose bg-rose text-white hover:bg-rose;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-mute;
+  }
+}
+
+/* إخفاء شريط التمرير الأفقي لصفوف الفلاتر */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
