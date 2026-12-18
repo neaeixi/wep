@@ -134,6 +134,13 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
             minLength={isSignup ? 8 : undefined}
             required
           />
+          {!isSignup && (
+            <div className="mt-2 text-end">
+              <Link href="/forgot-password" className="text-sm font-medium text-rose">
+                نسيت كلمة السر؟
+              </Link>
+            </div>
+          )}
         </div>
 
         {error && <p className="rounded-xl bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-300">{error}</p>}
